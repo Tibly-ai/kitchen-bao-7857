@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kitchen Bao — handmade steamed bao buns from a home kitchen. Fluffy, pillowy buns filled with slow-braised pork, crispy tofu and more. Order for pickup, made fresh every weekend.">
+<title>Kitchen Bao — Handmade Bao Buns, Steamed Fresh From Our Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF5EC;
+    --cream-2:#F4EADA;
+    --ink:#2B2118;
+    --ink-soft:#5C5044;
+    --red:#C43A2B;
+    --red-dark:#A32B1E;
+    --gold:#E0A43C;
+    --green:#4E6B4F;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(43,33,24,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.65;
+    font-size:16.5px;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;line-height:1.15;letter-spacing:-.01em}
+  img{max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,245,236,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(43,33,24,.08);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1100px;margin:0 auto}
+  .logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.4rem;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+  .logo span.mark{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--red);color:var(--cream);font-size:1.1rem;
+  }
+  .nav-links{display:flex;gap:1.75rem;list-style:none;align-items:center}
+  .nav-links a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--ink-soft);transition:color .2s}
+  .nav-links a:hover{color:var(--red)}
+  .btn{
+    display:inline-block;background:var(--red);color:#fff;
+    padding:.8rem 1.6rem;border-radius:999px;text-decoration:none;
+    font-weight:600;font-size:.95rem;transition:background .2s, transform .15s;
+    box-shadow:0 6px 16px rgba(196,58,43,.28);
+  }
+  .btn:hover{background:var(--red-dark);transform:translateY(-1px)}
+  .btn-ghost{
+    background:transparent;color:var(--ink);
+    border:2px solid var(--ink);box-shadow:none;
+  }
+  .btn-ghost:hover{background:var(--ink);color:var(--cream)}
+  .nav .btn{padding:.6rem 1.3rem}
+
+  /* Hero */
+  .hero{
+    padding:88px 0 96px;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(224,164,60,.18), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(196,58,43,.10), transparent 40%),
+      var(--cream);
+    overflow:hidden;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .eyebrow{
+    display:inline-block;background:var(--cream-2);border:1px solid rgba(43,33,24,.1);
+    padding:.35rem 1rem;border-radius:999px;font-size:.82rem;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:1.25rem;
+  }
+  .hero h1{font-size:clamp(2.5rem,5.5vw,4rem);font-weight:700;margin-bottom:1.25rem}
+  .hero h1 em{font-style:normal;color:var(--red);position:relative}
+  .hero p.lede{font-size:1.15rem;color:var(--ink-soft);max-width:34rem;margin-bottom:2rem}
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.25rem}
+  .hero-facts{display:flex;gap:2rem;flex-wrap:wrap}
+  .hero-facts div strong{display:block;font-family:'Fraunces',serif;font-size:1.5rem;color:var(--red)}
+  .hero-facts div span{font-size:.85rem;color:var(--ink-soft)}
+  .hero-art{
+    background:var(--cream-2);border-radius:28px;padding:44px 36px;text-align:center;
+    box-shadow:var(--shadow);border:1px solid rgba(43,33,24,.06);position:relative;
+  }
+  .hero-art .steam{font-size:1.6rem;letter-spacing:.4em;color:var(--ink-soft);opacity:.55}
+  .hero-art .bun{font-size:6rem;line-height:1;display:block;margin:.25rem 0 .75rem;filter:drop-shadow(0 12px 18px rgba(43,33,24,.18))}
+  .hero-art h3{font-size:1.25rem;margin-bottom:.4rem}
+  .hero-art p{font-size:.95rem;color:var(--ink-soft)}
+  .hero-art .badge{
+    position:absolute;top:-16px;right:-10px;background:var(--gold);color:var(--ink);
+    font-weight:700;font-size:.8rem;padding:.5rem .9rem;border-radius:999px;
+    transform:rotate(6deg);box-shadow:var(--shadow);
+  }
+
+  /* Section base */
+  section{padding:88px 0}
+  .section-head{max-width:620px;margin:0 auto 56px;text-align:center}
+  .section-head .eyebrow{margin-bottom:1rem}
+  .section-head h2{font-size:clamp(1.9rem,3.5vw,2.6rem);margin-bottom:.75rem}
+  .section-head p{color:var(--ink-soft)}
+
+  /* Menu */
+  #menu{background:#fff}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{
+    background:var(--cream);border-radius:var(--radius);padding:32px 28px;
+    border:1px solid rgba(43,33,24,.07);transition:transform .2s, box-shadow .2s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .card .emoji{font-size:2.4rem;margin-bottom:1rem}
+  .card h3{font-size:1.3rem;margin-bottom:.5rem}
+  .card p{color:var(--ink-soft);font-size:.97rem;flex:1}
+  .card .price-row{display:flex;align-items:baseline;justify-content:space-between;margin-top:1.5rem;padding-top:1.1rem;border-top:1px dashed rgba(43,33,24,.18)}
+  .card .price{font-family:'Fraunces',serif;font-weight:700;font-size:1.35rem;color:var(--red)}
+  .card .unit{font-size:.82rem;color:var(--ink-soft)}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .65rem;border-radius:999px;margin-bottom:.9rem}
+  .tag.best{background:rgba(224,164,60,.22);color:#8a5f13}
+  .tag.veg{background:rgba(78,107,79,.15);color:var(--green)}
+  .tag.new{background:rgba(196,58,43,.12);color:var(--red)}
+  .menu-note{text-align:center;margin-top:44px;color:var(--ink-soft);font-size:.95rem}
+  .menu-note strong{color:var(--ink)}
+
+  /* About */
+  #about{background:var(--cream)}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .about-art{
+    background:linear-gradient(160deg,var(--red) 0%,var(--red-dark) 100%);
+    border-radius:28px;padding:48px 40px;color:var(--cream);box-shadow:var(--shadow);
+  }
+  .about-art blockquote{font-family:'Fraunces',serif;font-size:1.45rem;line-height:1.45;font-weight:500}
+  .about-art figcaption{margin-top:1.5rem;font-size:.9rem;opacity:.85}
+  .about-copy h2{font-size:clamp(1.9rem,3.5vw,2.5rem);margin-bottom:1.1rem}
+  .about-copy p{color:var(--ink-soft);margin-bottom:1rem}
+  .about-list{list-style:none;margin-top:1.5rem;display:grid;gap:.8rem}
+  .about-list li{display:flex;gap:.75rem;align-items:flex-start;font-weight:500}
+  .about-list li::before{content:"✓";flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;margin-top:.15rem}
+
+  /* How it works */
+  #how{background:#fff}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:step}
+  .step{background:var(--cream);border-radius:var(--radius);padding:34px 28px;border:1px solid rgba(43,33,24,.07);position:relative}
+  .step::before{
+    counter-increment:step;content:counter(step);
+    display:flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;
+    font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;margin-bottom:1.1rem;
+  }
+  .step h3{font-size:1.2rem;margin-bottom:.5rem}
+  .step p{color:var(--ink-soft);font-size:.97rem}
+
+  /* Testimonials */
+  #love{background:var(--cream)}
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .quote{background:#fff;border-radius:var(--radius);padding:32px 28px;border:1px solid rgba(43,33,24,.07);box-shadow:var(--shadow)}
+  .quote .stars{color:var(--gold);letter-spacing:.15em;margin-bottom:.9rem;font-size:.95rem}
+  .quote p{font-size:1rem;color:var(--ink);margin-bottom:1.25rem}
+  .quote footer{font-size:.88rem;color:var(--ink-soft);font-weight:600}
+
+  /* Order / contact */
+  #order{background:var(--ink);color:var(--cream)}
+  #order .section-head h2, #order .section-head p{color:var(--cream)}
+  #order .section-head p{opacity:.8}
+  #order .eyebrow{background:rgba(251,245,236,.08);border-color:rgba(251,245,236,.15);color:var(--gold)}
+  .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:900px;margin:0 auto}
+  .order-card{background:rgba(251,245,236,.06);border:1px solid rgba(251,245,236,.14);border-radius:var(--radius);padding:36px 32px}
+  .order-card h3{font-size:1.35rem;margin-bottom:1rem;color:var(--gold)}
+  .order-card p{opacity:.85;margin-bottom:1rem;font-size:.98rem}
+  .order-card a.big{
+    display:block;font-family:'Fraunces',serif;font-size:1.35rem;font-weight:600;
+    text-decoration:none;margin-bottom:.4rem;color:var(--cream);
+  }
+  .order-card a.big:hover{color:var(--gold)}
+  .order-card .small{font-size:.85rem;opacity:.65}
+  .hours{list-style:none;display:grid;gap:.6rem;margin-top:.5rem}
+  .hours li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed rgba(251,245,236,.18);padding-bottom:.55rem;font-size:.95rem}
+  .hours li span:last-child{font-weight:600}
+  .order-cta{text-align:center;margin-top:48px}
+  .order-cta .btn{font-size:1.05rem;padding:1rem 2.4rem}
+  .order-cta p{margin-top:1rem;font-size:.88rem;opacity:.65}
+
+  /* Footer */
+  footer.site{background:#211913;color:rgba(251,245,236,.7);padding:36px 0;font-size:.88rem}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+  .foot a{color:rgba(251,245,236,.85);text-decoration:none}
+  .foot a:hover{color:var(--gold)}
+  .foot nav{display:flex;gap:1.5rem}
+
+  /* Responsive */
+  @media (max-width:900px){
+    .hero-grid,.about-grid{grid-template-columns:1fr;gap:44px}
+    .menu-grid,.steps,.quotes{grid-template-columns:1fr 1fr}
+    .hero{padding:64px 0 72px}
+    .nav-links li.hide-mid{display:none}
+  }
+  @media (max-width:640px){
+    .menu-grid,.steps,.quotes,.order-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    section{padding:64px 0}
+    .hero-art .bun{font-size:4.5rem}
+    .foot{flex-direction:column;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top"><span class="mark">包</span>Kitchen Bao</a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li class="hide-mid"><a href="#about">Our Story</a></li>
+      <li class="hide-mid"><a href="#how">How It Works</a></li>
+      <li><a href="#love">Reviews</a></li>
+      <li><a class="btn" href="#order">Order Now</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Handmade in Small Batches</span>
+        <h1>Pillowy-soft bao buns, <em>steamed fresh</em> from our kitchen to yours.</h1>
+        <p class="lede">Every bao at Kitchen Bao is folded by hand, filled with slow-cooked goodness, and steamed to order. No shortcuts, no freezers full of mystery — just proper buns, made the way our family has made them for three generations.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#order">Place an Order</a>
+          <a class="btn btn-ghost" href="#menu">See the Menu</a>
+        </div>
+        <div class="hero-facts">
+          <div><strong>12 hrs</strong><span>pork braise time</span></div>
+          <div><strong>100%</strong><span>hand-folded dough</span></div>
+          <div><strong>Fri–Sun</strong><span>fresh batch days</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="badge">Fresh this weekend!</span>
+        <div class="steam">〰 〰 〰</div>
+        <span class="bun">🥟</span>
+        <h3>The Signature Char Siu Bao</h3>
+        <p>Sweet-savoury barbecue pork wrapped in a cloud. Our best-seller since day one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" aria-label="Menu">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The Menu</span>
+        <h2>Six buns. Zero compromises.</h2>
+        <p>We keep the menu small so every bao gets the attention it deserves. Sold individually or in boxes of six — mix and match however you like.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="card">
+          <div class="emoji">🍖</div>
+          <span class="tag best">Best Seller</span>
+          <h3>Char Siu Pork</h3>
+          <p>Slow-braised barbecue pork in a glossy honey-hoisin glaze, folded into our signature fluffy dough. The bun that started it all.</p>
+          <div class="price-row"><span class="price">$4.50</span><span class="unit">per bun · $24 box of 6</span></div>
+        </article>
+        <article class="card">
+          <div class="emoji">🍗</div>
+          <span class="tag new">Crowd Favourite</span>
+          <h3>Crispy Chicken</h3>
+          <p>Buttermilk-fried chicken thigh, pickled cucumber, sriracha mayo and fresh coriander in an open-fold gua bao.</p>
+          <div class="price-row"><span class="price">$5.00</span><span class="unit">per bun · $27 box of 6</span></div>
+        </article>
+        <article class="card">
+          <div class="emoji">🥬</div>
+          <span class="tag veg">Vegan</span>
+          <h3>Sticky Tofu &amp; Shiitake</h3>
+          <p>Crispy tofu and shiitake mushrooms tossed in sesame-soy glaze with quick-pickled carrot and crushed peanuts. Fully plant-based.</p>
+          <div class="price-row"><span class="price">$4.50</span><span class="unit">per bun · $24 box of 6</span></div>
+        </article>
+        <article class="card">
+          <div class="emoji">🥩</div>
+          <h3>Braised Beef Brisket</h3>
+          <p>Five-spice beef brisket braised for hours until it falls apart, finished with scallion and a whisper of chilli oil.</p>
+          <div class="price-row"><span class="price">$5.50</span><span class="unit">per bun · $30 box of 6</span></div>
+        </article>
+        <article class="card">
+          <div class="emoji">🍤</div>
+          <h3>Panko Prawn</h3>
+          <p>Crunchy panko prawns with shredded cabbage slaw, yuzu mayo and a squeeze of lime. Bright, crisp and dangerously moreish.</p>
+          <div class="price-row"><span class="price">$5.50</span><span class="unit">per bun · $30 box of 6</span></div>
+        </article>
+        <article class="card">
+          <div class="emoji">🍫</div>
+          <span class="tag new">Sweet Finish</span>
+          <h3>Custard &amp; Chocolate</h3>
+          <p>A warm steamed bun hiding a molten salted-egg custard and dark chocolate centre. Dessert, sorted.</p>
+          <div class="price-row"><span class="price">$4.00</span><span class="unit">per bun · $21 box of 6</span></div>
+        </article>
+      </div>
+      <p class="menu-note"><strong>Allergies?</strong> Our kitchen handles gluten, sesame, soy, peanuts, egg and shellfish. Message us before ordering and we'll talk you through every ingredient.</p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" aria-label="Our story">
+    <div class="wrap about-grid">
+      <figure class="about-art">
+        <blockquote>"My grandmother taught me that a bao should be soft enough to nap on. I've spent ten years making sure every single one is."</blockquote>
+        <figcaption>— Mei Lin, founder &amp; head bun-folder, Kitchen Bao</figcaption>
+      </figure>
+      <div class="about-copy">
+        <span class="eyebrow">Our Story</span>
+        <h2>From Sunday family dinners to your doorstep</h2>
+        <p>Kitchen Bao started the way all the best food does — with too many buns and not enough family to eat them. What began as Mei's weekend steaming sessions for friends became a waiting list, then a licensed home kitchen, then this little website.</p>
+        <p>We're not a restaurant and we don't want to be. We make small batches on weekends, sell out most weeks, and put everything we have into the dough. It's proofed twice, folded by hand, and steamed the same day you collect it.</p>
+        <ul class="about-list">
+          <li>Registered and inspected home food business — 5-star hygiene rating</li>
+          <li>Dough made from scratch every batch, never frozen</li>
+          <li>Meat and produce sourced from local butchers and markets</li>
+          <li>Compostable packaging on every order</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" aria-label="How ordering works">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How It Works</span>
+        <h2>Ordering is as easy as one, two, bao</h2>
+        <p>We steam to order every Friday through Sunday. Here's how to get your hands on a box.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>Order by Thursday</h3>
+          <p>Text, call or email us your order by 8pm Thursday. Tell us which buns you'd like, how many, and your preferred pickup day. We'll confirm within a few hours.</p>
+        </div>
+        <div class="step">
+          <h3>We steam your batch</h3>
+          <p>Your dough is mixed, proofed and folded fresh for your slot. Fillings are braised low and slow the night before, so everything peaks right when you arrive.</p>
+        </div>
+        <div class="step">
+          <h3>Pick up, still warm</h3>
+          <p>Collect from our kitchen door on Maple Street between 12pm and 6pm. Buns travel best eaten within the hour — but they re-steam beautifully at home too.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="love" aria-label="Customer reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The Word on the Street</span>
+        <h2>Don't take our word for it</h2>
+        <p>Over 400 boxes delivered to happy neighbours — here's what a few of them said.</p>
+      </div>
+      <div class="quotes">
+        <article class="quote">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"I've eaten bao all over Taipei and these hold their own. The char siu is stupidly good — sticky, smoky, and the bun is like biting into a cloud. I order a box of six and pretend I'm sharing."</p>
+          <footer>— Daniel R., orders every Friday</footer>
+        </article>
+        <article class="quote">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"The vegan tofu bao converted my very skeptical husband. We now have a standing weekend order and mild panic if we miss the Thursday cutoff. Mei is lovely and the kitchen smells like heaven."</p>
+          <footer>— Priya S., neighbourhood regular</footer>
+        </article>
+        <article class="quote">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"Ordered two dozen for my daughter's birthday and they disappeared in about eleven minutes. The custard chocolate bun caused an actual argument over the last one. Booking again for Christmas."</p>
+          <footer>— Tom W., party of very happy guests</footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order / Contact -->
+  <section id="order" aria-label="Order and contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Get Your Buns</span>
+        <h2>Ready when you are</h2>
+        <p>Orders close 8pm Thursday for weekend pickup. Batches are small and sell out most weeks — don't sleep on it.</p>
+      </div>
+      <div class="order-grid">
+        <div class="order-card">
+          <h3>Order &amp; Enquiries</h3>
+          <p>Text is fastest — send your bun list and pickup day, and we'll confirm your slot.</p>
+          <a class="big" href="tel:+15550142268">(555) 014-2268</a>
+          <p class="small">Call or text · replies within a few hours</p>
+          <a class="big" href="mailto:hello@kitchen-bao-7857.sites.tibly.ai" style="margin-top:1.25rem">hello@kitchenbao.com</a>
+          <p class="small">For catering, big orders &amp; allergy questions</p>
+        </div>
+        <div class="order-card">
+          <h3>Pickup Times</h3>
+          <p>Collect from the kitchen door at <strong>42 Maple Street</strong> — look for the red lantern.</p>
+          <ul class="hours">
+            <li><span>Monday – Thursday</span><span>Closed (we're proofing)</span></li>
+            <li><span>Friday</span><span>12pm – 6pm</span></li>
+            <li><span>Saturday</span><span>12pm – 6pm</span></li>
+            <li><span>Sunday</span><span>12pm – 4pm</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="order-cta">
+        <a class="btn" href="sms:+15550142268">Text Us Your Order</a>
+        <p>Minimum order: one bun. Maximum order: we admire your ambition — just give us 48 hours' notice for 20+.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>© 2025 Kitchen Bao · Handmade with flour, patience &amp; love · 42 Maple Street</div>
+    <nav aria-label="Footer">
+      <a href="#menu">Menu</a>
+      <a href="#about">Our Story</a>
+      <a href="#how">How It Works</a>
+      <a href="#order">Order</a>
+    </nav>
+  </div>
+</footer>
+
+  <script async src="https://api.tibly.ai/widget/v1.js"></script>
+</body>
+</html>
